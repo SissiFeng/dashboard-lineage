@@ -1,0 +1,551 @@
+# Dashboard → API → DB lineage registry
+# This is the only file that requires manual maintenance.
+# Maps: page → widget → endpoint → response_field → db_table/db_view → db_column
+#
+# Fields per widget:
+#   endpoint:           "METHOD /path" (service=battery-dashboard unless noted)
+#   response_field:     dot-path into the JSON response body
+#   maps_to:
+#     db_table:           table name (mutually exclusive with db_view)
+#     db_view:            view/materialized view name
+#     db_column:          column in that table/view
+#     grain:              session | experiment | cycle | measurement | validation_check | recipe | step | campaign
+#     aggregation_logic:  SQL-level aggregation formula (e.g. "COUNT(*)", "MAX(ce_mean)")
+#     filter_conditions:  WHERE clause conditions applied before aggregation
+#     refresh_frequency:  realtime | on_etl | daily | hourly
+#     owner:              "DE: <name>, Dashboard: <name>"
+#     note:               free-text explanation of the mapping
+
+pages:
+  # ──────────────────────────────────────────────────────────────────────
+  - id: overview
+    label: "Overview"
+    route: "/"
+    file: "app/frontend/src/pages/Overview.tsx"
+    widgets:
+
+      - id: live_experiments_card
+        label: "Live Experiments"
+        component: MetricCard
+        endpoint: "GET /overview"
+        response_field: "throughput.live_experiments_total"
+        maps_to:
+          db_table: session
+          db_column: status
+          grain: session
+          aggregation_logic: "COUNT(*)"
+          filter_conditions: "status = 'running'"
+          refresh_frequency: realtime
+          owner: "DE: battery-etl-team, Dashboard: sissifeng"
+          note: "COUNT of experiments across sessions with status='running'"
+
+      - id: this_week_card
+        label: "This Week (Experiments)"
+        component: MetricCard
+        endpoint: "GET /overview"
+        response_field: "throughput.experiments_week"
+        maps_to:
+          db_table: experiment
+          db_column: session_id
+          grain: experiment
+          aggregation_logic: "COUNT(*)"
+          filter_conditions: "start_time >= date_trunc('week', CURRENT_DATE)"
+          refresh_frequency: realtime
+          owner: "DE: battery-etl-team, Dashboard: sissifeng"
+          note: "COUNT of experiments in current Sunday–Saturday window"
+
+      - id: total_run_time_card
+        label: "Total Run Time"
+        component: MetricCard
+        endpoint: "GET /overview"
+        response_field: "throughput.total_run_hours"
+        maps_to:
+          db_table: experiment
+          db_column: end_time
+          grain: experiment
+          aggregation_logic: "SUM(end_time - start_time)"
+          filter_conditions: "status = 'completed'"
+          refresh_frequency: realtime
+          owner: "DE: battery-etl-team, Dashboard: sissifeng"
+          note: "SUM of (end_time - start_time) across all finished experiments"
+
+      - id: current_campaign_card
+        label: "Current Campaign"
+        component: MetricCard
+        endpoint: "GET /overview"
+        response_field: "active_campaign.name"
+        maps_to:
+          db_table: campaign
+          db_column: status
+          grain: campaign
+          aggregation_logic: "SELECT name ORDER BY created_at DESC LIMIT 1"
+          filter_conditions: "status = 'active'"
+          refresh_frequency: realtime
+          owner: "DE: battery-etl-team, Dashboard: sissifeng"
+          note: "Most recent campaign with status='active'"
+
+      - id: kpi_latest_ce
+        label: "KPI: Latest CE"
+        component: KPIGauge
+        endpoint: "GET /overview"
+        response_field: "kpi_snapshot.latest_ce"
+        maps_to:
+          db_table: experiment_kpi
+          db_column: ce_mean
+          grain: experiment
+          aggregation_logic: "SELECT ce_mean ORDER BY start_time DESC LIMIT 1"
+          filter_conditions: "none"
+          refresh_frequency: on_etl
+          owner: "DE: battery-etl-team, Dashboard: sissifeng"
+          note: "Most recent ce_mean ordered by experiment start_time DESC; written by ETL stage3"
+
+      - id: kpi_best_ce
+        label: "KPI: Best CE"
+        component: KPIGauge
+        endpoint: "GET /overview"
+        response_field: "kpi_snapshot.best_ce"
+        maps_to:
+          db_table: experiment_kpi
+          db_column: ce_mean
+          grain: experiment
+          aggregation_logic: "MAX(ce_mean)"
+          filter_conditions: "none"
+          refresh_frequency: on_etl
+          owner: "DE: battery-etl-team, Dashboard: sissifeng"
+          note: "MAX(ce_mean) across all experiments; written by ETL stage3"
+
+      - id: kpi_total_cycles
+        label: "KPI: Total Cycles"
+        component: KPIGauge
+        endpoint: "GET /overview"
+        response_field: "kpi_snapshot.metrics[Cycle Number].current"
+        maps_to:
+          db_table: experiment_kpi
+          db_column: num_cycles
+          grain: experiment
+          aggregation_logic: "SUM(num_cycles)"
+          filter_conditions: "none"
+          refresh_frequency: on_etl
+          owner: "DE: battery-etl-team, Dashboard: sissifeng"
+          note: "SUM(num_cycles) across all experiments; written by ETL stage3"
+
+      - id: alerts_panel
+        label: "Open Alerts"
+        component: AlertSummaryList
+        endpoint: "GET /overview"
+        response_field: "alerts"
+        maps_to:
+          db_table: validation_result
+          db_column: gate_status
+          grain: validation_check
+          aggregation_logic: "COUNT(*) GROUP BY rule_name, gate_status"
+          filter_conditions: "gate_status IN ('fail', 'warning')"
+          refresh_frequency: on_etl
+          owner: "DE: battery-etl-team, Dashboard: sissifeng"
+          note: "Open validation results where gate_status IN ('fail','warning'); written by ETL stage4"
+
+      - id: session_alerts_panel
+        label: "Session Alert Cards"
+        component: SessionAlertCard
+        endpoint: "GET /overview"
+        response_field: "session_alerts"
+        maps_to:
+          db_table: validation_result
+          db_column: session_id
+          grain: session
+          aggregation_logic: "COUNT(*) GROUP BY session_id"
+          filter_conditions: "gate_status IN ('fail', 'warning')"
+          refresh_frequency: on_etl
+          owner: "DE: battery-etl-team, Dashboard: sissifeng"
+          note: "Per-session aggregation of open validation failures; written by ETL stage4"
+
+      - id: recent_passes_panel
+        label: "Recent Passing Sessions"
+        component: RecentPassTile
+        endpoint: "GET /overview"
+        response_field: "recent_passes"
+        maps_to:
+          db_table: session
+          db_column: data_quality_status
+          grain: session
+          aggregation_logic: "SELECT * ORDER BY start_time DESC LIMIT 5"
+          filter_conditions: "data_quality_status = 'pass'"
+          refresh_frequency: on_etl
+          owner: "DE: battery-etl-team, Dashboard: sissifeng"
+          note: "Sessions where data_quality_status='pass', ordered by start_time DESC; status set by ETL stage4"
+
+  # ──────────────────────────────────────────────────────────────────────
+  - id: runs
+    label: "Runs"
+    route: "/runs"
+    file: "app/frontend/src/pages/Runs.tsx"
+    widgets:
+
+      - id: runs_table
+        label: "Runs Table"
+        component: DataTable
+        endpoint: "GET /runs"
+        response_field: "items"
+        maps_to:
+          db_table: session
+          db_column: session_name
+          grain: session
+          aggregation_logic: "SELECT * ORDER BY start_time DESC"
+          filter_conditions: "none"
+          refresh_frequency: realtime
+          owner: "DE: battery-etl-team, Dashboard: sissifeng"
+
+      - id: runs_filter_substrate
+        label: "Filter: Substrate"
+        component: FilterDropdown
+        endpoint: "GET /runs"
+        response_field: "items"
+        maps_to:
+          db_table: session
+          db_column: substrate_type
+          grain: session
+          aggregation_logic: "SELECT DISTINCT substrate_type ORDER BY substrate_type"
+          filter_conditions: "none"
+          refresh_frequency: realtime
+          owner: "DE: battery-etl-team, Dashboard: sissifeng"
+
+  # ──────────────────────────────────────────────────────────────────────
+  - id: run_detail
+    label: "Run Detail"
+    route: "/runs/:sessionId"
+    file: "app/frontend/src/pages/RunDetail.tsx"
+    widgets:
+
+      - id: experiment_list
+        label: "Experiment List"
+        component: ExperimentTable
+        endpoint: "GET /runs/{session_id}"
+        response_field: "experiments"
+        maps_to:
+          db_table: experiment
+          db_column: experiment_number
+          grain: experiment
+          aggregation_logic: "SELECT * ORDER BY experiment_number ASC"
+          filter_conditions: "session_id = :session_id"
+          refresh_frequency: realtime
+          owner: "DE: battery-etl-team, Dashboard: sissifeng"
+
+      - id: workflow_execution_canvas
+        label: "Workflow Execution"
+        component: WorkflowCanvas
+        endpoint: "GET /runs/{session_id}/workflow"
+        response_field: "executions"
+        maps_to:
+          db_table: workflow_execution
+          db_column: step_id
+          grain: step
+          aggregation_logic: "SELECT * ORDER BY started_at ASC"
+          filter_conditions: "session_id = :session_id"
+          refresh_frequency: realtime
+          owner: "DE: battery-etl-team, Dashboard: sissifeng"
+
+      - id: dc_measurement_chart
+        label: "DC Measurement Chart"
+        component: TimeSeriesChart
+        endpoint: "GET /runs/{session_id}/measurement-data"
+        response_field: "dc_measurements"
+        maps_to:
+          db_table: dc_measurement
+          db_column: current_a
+          grain: measurement
+          aggregation_logic: "SELECT current_a, voltage_v, timestamp ORDER BY timestamp ASC"
+          filter_conditions: "experiment_id = :experiment_id"
+          refresh_frequency: realtime
+          owner: "DE: battery-etl-team, Dashboard: sissifeng"
+
+      - id: cycle_data_chart
+        label: "Cycle Data Chart"
+        component: CycleChart
+        endpoint: "GET /runs/{session_id}/cycle-data"
+        response_field: "cycles"
+        maps_to:
+          db_table: dc_cycle
+          db_column: ce_value
+          grain: cycle
+          aggregation_logic: "SELECT ce_value, cycle_number ORDER BY cycle_number ASC"
+          filter_conditions: "experiment_id = :experiment_id"
+          refresh_frequency: on_etl
+          owner: "DE: battery-etl-team, Dashboard: sissifeng"
+          note: "Coulombic efficiency per cycle; written by ETL stage3"
+
+      - id: nimo_kpi_panel
+        label: "NIMO KPI Panel"
+        component: KPIPanel
+        endpoint: "GET /runs/{session_id}/nimo-kpi"
+        response_field: "kpi"
+        maps_to:
+          db_table: experiment_kpi
+          db_column: ce_mean
+          grain: experiment
+          aggregation_logic: "SELECT ce_mean, num_cycles WHERE session_id = :session_id"
+          filter_conditions: "session_id = :session_id"
+          refresh_frequency: on_etl
+          owner: "DE: battery-etl-team, Dashboard: sissifeng"
+          note: "Written by ETL stage3"
+
+      - id: drt_curve_chart
+        label: "DRT Curve"
+        component: DRTChart
+        endpoint: "GET /runs/{session_id}/experiments/{experiment_number}/drt"
+        response_field: "curve"
+        maps_to:
+          db_table: eis_drt_curve
+          db_column: tau_s
+          grain: experiment
+          aggregation_logic: "SELECT tau_s, impedance ORDER BY tau_s ASC"
+          filter_conditions: "experiment_id = :experiment_id"
+          refresh_frequency: on_etl
+          owner: "DE: battery-etl-team, Dashboard: sissifeng"
+          note: "Written by ETL stage3"
+
+  # ──────────────────────────────────────────────────────────────────────
+  - id: analysis
+    label: "Analysis"
+    route: "/analysis"
+    file: "app/frontend/src/pages/Analysis.tsx"
+    widgets:
+
+      - id: ce_timeseries_chart
+        label: "CE Time Series"
+        component: LineChart
+        endpoint: "GET /kpi/ce/timeseries"
+        response_field: "series"
+        maps_to:
+          db_view: mv_ce_trend
+          db_column: ce_mean
+          grain: experiment
+          aggregation_logic: "SELECT ce_mean, experiment_date ORDER BY experiment_date ASC"
+          filter_conditions: "none (full history)"
+          refresh_frequency: on_etl
+          owner: "DE: battery-etl-team, Dashboard: sissifeng"
+          note: "Pre-computed rolling CE trend materialized view; refreshed by ETL stage5"
+
+      - id: analysis_summary_panel
+        label: "Analysis Summary"
+        component: SummaryPanel
+        endpoint: "GET /analysis"
+        response_field: "substrates"
+        maps_to:
+          db_table: experiment_kpi
+          db_column: ce_mean
+          grain: experiment
+          aggregation_logic: "AVG(ce_mean) GROUP BY substrate_type"
+          filter_conditions: "none"
+          refresh_frequency: on_etl
+          owner: "DE: battery-etl-team, Dashboard: sissifeng"
+          note: "Written by ETL stage3"
+
+      - id: substrate_comparison_chart
+        label: "Substrate Comparison"
+        component: BarChart
+        endpoint: "GET /analysis/detail"
+        response_field: "substrates"
+        maps_to:
+          db_view: mv_recipe_comparison
+          db_column: mean_ce
+          grain: recipe
+          aggregation_logic: "SELECT mean_ce, recipe_hash FROM mv_recipe_comparison"
+          filter_conditions: "none"
+          refresh_frequency: on_etl
+          owner: "DE: battery-etl-team, Dashboard: sissifeng"
+          note: "CE stats grouped by recipe_hash (full additive formulation); refreshed by ETL stage5"
+
+  # ──────────────────────────────────────────────────────────────────────
+  - id: alerts
+    label: "Alerts"
+    route: "/alerts"
+    file: "app/frontend/src/pages/Alerts.tsx"
+    widgets:
+
+      - id: grouped_alerts_table
+        label: "Grouped Alerts"
+        component: AlertGroupTable
+        endpoint: "GET /alerts/grouped"
+        response_field: "groups"
+        maps_to:
+          db_table: validation_result
+          db_column: gate_status
+          grain: validation_check
+          aggregation_logic: "COUNT(*) GROUP BY rule_name, gate_status"
+          filter_conditions: "gate_status IN ('fail', 'warning')"
+          refresh_frequency: on_etl
+          owner: "DE: battery-etl-team, Dashboard: sissifeng"
+          note: "Written by ETL stage4"
+
+      - id: session_alerts_table
+        label: "Session-Level Alerts"
+        component: SessionAlertCard
+        endpoint: "GET /alerts/sessions"
+        response_field: "sessions"
+        maps_to:
+          db_table: validation_result
+          db_column: session_id
+          grain: session
+          aggregation_logic: "COUNT(*) GROUP BY session_id"
+          filter_conditions: "gate_status IN ('fail', 'warning')"
+          refresh_frequency: on_etl
+          owner: "DE: battery-etl-team, Dashboard: sissifeng"
+          note: "Written by ETL stage4"
+
+  # ──────────────────────────────────────────────────────────────────────
+  - id: campaigns
+    label: "Campaigns"
+    route: "/campaigns"
+    file: "app/frontend/src/pages/Campaigns.tsx"
+    widgets:
+
+      - id: campaigns_list
+        label: "Campaigns List"
+        component: CampaignCard
+        endpoint: "GET /campaigns"
+        response_field: "items"
+        maps_to:
+          db_table: campaign
+          db_column: campaign_id
+          grain: campaign
+          aggregation_logic: "SELECT * ORDER BY created_at DESC"
+          filter_conditions: "none"
+          refresh_frequency: realtime
+          owner: "DE: battery-etl-team, Dashboard: sissifeng"
+
+  # ──────────────────────────────────────────────────────────────────────
+  - id: campaign_detail
+    label: "Campaign Detail"
+    route: "/campaigns/:campaignId"
+    file: "app/frontend/src/pages/CampaignDetail.tsx"
+    widgets:
+
+      - id: campaign_kpi_timeseries
+        label: "Campaign CE Timeseries"
+        component: LineChart
+        endpoint: "GET /campaigns/{campaign_id}/kpi/timeseries"
+        response_field: "series"
+        maps_to:
+          db_table: experiment_kpi
+          db_column: ce_mean
+          grain: experiment
+          aggregation_logic: "SELECT ce_mean, start_time ORDER BY start_time ASC"
+          filter_conditions: "campaign_id = :campaign_id"
+          refresh_frequency: on_etl
+          owner: "DE: battery-etl-team, Dashboard: sissifeng"
+          note: "Written by ETL stage3; joined to session via session.campaign_id"
+
+      - id: campaign_runs_list
+        label: "Campaign Runs"
+        component: RunsList
+        endpoint: "GET /campaigns/{campaign_id}/runs"
+        response_field: "sessions"
+        maps_to:
+          db_table: session
+          db_column: session_id
+          grain: session
+          aggregation_logic: "SELECT * ORDER BY start_time DESC"
+          filter_conditions: "campaign_id = :campaign_id"
+          refresh_frequency: realtime
+          owner: "DE: battery-etl-team, Dashboard: sissifeng"
+
+  # ──────────────────────────────────────────────────────────────────────
+  - id: live_monitoring
+    label: "Live Monitoring"
+    route: "/live"
+    file: "app/frontend/src/pages/LiveMonitoring.tsx"
+    widgets:
+
+      - id: live_status_panel
+        label: "Live Status"
+        component: LivePanel
+        endpoint: "GET /live"
+        response_field: "current_session"
+        maps_to:
+          db_table: session
+          db_column: status
+          grain: session
+          aggregation_logic: "SELECT * ORDER BY start_time DESC LIMIT 1"
+          filter_conditions: "status = 'running'"
+          refresh_frequency: realtime
+          owner: "DE: battery-etl-team, Dashboard: sissifeng"
+
+  # ──────────────────────────────────────────────────────────────────────
+  - id: experiment_compare
+    label: "Experiment Compare"
+    route: "/compare"
+    file: "app/frontend/src/pages/ExperimentCompare.tsx"
+    widgets:
+
+      - id: experiments_compare_table
+        label: "Experiment Comparison Table"
+        component: CompareTable
+        endpoint: "GET /analysis/experiments"
+        response_field: "experiments"
+        maps_to:
+          db_view: mv_experiment_detail
+          db_column: mean_ce
+          grain: experiment
+          aggregation_logic: "SELECT mean_ce, substrate_type, recipe_hash FROM mv_experiment_detail"
+          filter_conditions: "experiment_id IN (:ids)"
+          refresh_frequency: on_etl
+          owner: "DE: battery-etl-team, Dashboard: sissifeng"
+          note: "Refreshed by ETL stage5"
+
+  # ──────────────────────────────────────────────────────────────────────
+  - id: semantic_search
+    label: "Semantic Search"
+    route: "/search"
+    file: "app/frontend/src/pages/SemanticSearch.tsx"
+    widgets:
+
+      - id: nl_search_results
+        label: "Natural Language Search Results"
+        component: SearchResultTable
+        endpoint: "POST /search/natural-language"
+        response_field: "rows"
+        maps_to:
+          db_table: session
+          db_column: session_name
+          grain: session
+          aggregation_logic: "dynamic (text-to-SQL; query generated by LLM)"
+          filter_conditions: "dynamic (generated by LLM from user query)"
+          refresh_frequency: realtime
+          owner: "DE: battery-etl-team, Dashboard: sissifeng"
+          note: "Text-to-SQL; actual table varies by query"
+
+      - id: similar_experiments_panel
+        label: "Similar Experiments"
+        component: SimilarExpCard
+        endpoint: "GET /embeddings/similar-experiments/{session_id}"
+        response_field: "experiments"
+        maps_to:
+          db_table: embedding
+          db_column: embedding_vector
+          grain: experiment
+          aggregation_logic: "ORDER BY cosine_similarity(embedding_vector, :query_vec) DESC LIMIT 10"
+          filter_conditions: "session_id != :session_id"
+          refresh_frequency: on_etl
+          owner: "DE: battery-etl-team, Dashboard: sissifeng"
+          note: "Vector similarity over experiment embeddings; written by ETL stage3"
+
+  # ──────────────────────────────────────────────────────────────────────
+  - id: admin
+    label: "Admin"
+    route: "/admin"
+    file: "app/frontend/src/pages/Admin.tsx"
+    widgets:
+
+      - id: admin_sessions_table
+        label: "All Sessions"
+        component: AdminTable
+        endpoint: "GET /admin/sessions"
+        response_field: "sessions"
+        maps_to:
+          db_table: session
+          db_column: session_id
+          grain: session
+          aggregation_logic: "SELECT * ORDER BY start_time DESC"
+          filter_conditions: "none (admin role sees all)"
+          refresh_frequency: realtime
+          owner: "DE: battery-etl-team, Dashboard: sissifeng"

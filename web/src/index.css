@@ -1,0 +1,465 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #0f1117;
+  --surface: #1a1d27;
+  --surface2: #252836;
+  --surface3: #2e3248;
+  --border: #2e3248;
+  --text: #e2e8f0;
+  --text-muted: #7c8db5;
+  --accent: #6c8eff;
+  --accent-dim: rgba(108, 142, 255, 0.15);
+
+  --color-page: #7c3aed;
+  --color-widget: #2563eb;
+  --color-endpoint: #0891b2;
+  --color-db: #d97706;
+  --color-etl: #16a34a;
+  --color-covered: #15803d;
+  --color-uncovered: #b91c1c;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  font-size: 14px;
+}
+
+/* ── App shell ── */
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ── Header ── */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.65rem 1.25rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.header h1 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text);
+}
+
+.header .subtitle {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+/* ── Main layout ── */
+.main {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ── Page tree panel (left) ── */
+.page-tree-panel {
+  width: 260px;
+  flex-shrink: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.page-tree {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.tree-header {
+  padding: 0.6rem 1rem 0.5rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.tree-list {
+  list-style: none;
+  overflow-y: auto;
+  flex: 1;
+  padding: 0.4rem 0;
+}
+
+.tree-page-item {
+  /* no extra margin */
+}
+
+.tree-page-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  padding: 0.45rem 0.75rem 0.45rem 0.6rem;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  border-left: 2px solid transparent;
+  transition: background 0.1s, border-color 0.1s;
+}
+
+.tree-page-btn:hover {
+  background: var(--surface2);
+}
+
+.tree-page-btn.selected {
+  background: var(--accent-dim);
+  border-left-color: var(--accent);
+  color: var(--accent);
+}
+
+.tree-expand-icon {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  width: 12px;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.tree-page-label {
+  flex: 1;
+}
+
+.tree-count {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  background: var(--surface2);
+  border-radius: 999px;
+  padding: 0.05rem 0.45rem;
+}
+
+.tree-widget-list {
+  list-style: none;
+  padding: 0 0 0.25rem 0;
+}
+
+.tree-widget-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.3rem 0.75rem 0.3rem 2rem;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  cursor: pointer;
+  text-align: left;
+  border-left: 2px solid transparent;
+  transition: background 0.1s, color 0.1s;
+}
+
+.tree-widget-btn:hover {
+  background: var(--surface2);
+  color: var(--text);
+}
+
+.tree-widget-btn.selected {
+  background: rgba(37, 99, 235, 0.15);
+  border-left-color: var(--color-widget);
+  color: #93c5fd;
+}
+
+.widget-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-widget);
+  flex-shrink: 0;
+}
+
+.tree-footer {
+  padding: 0.5rem 1rem;
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.tree-footer-hint {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+/* ── Detail area (right) ── */
+.detail-area {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.25rem 1.5rem;
+}
+
+.connection-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 1100px;
+}
+
+/* ── Page header ── */
+.detail-page-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.page-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #fff;
+  background: var(--color-page);
+  padding: 0.1rem 0.5rem;
+  border-radius: 4px;
+}
+
+.detail-page-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.detail-route {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  background: var(--surface2);
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+}
+
+.widget-filter-hint {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* ── Lineage table ── */
+.detail-table-wrap {
+  overflow-x: auto;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.lineage-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.lineage-table thead th {
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.6rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.lineage-table tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background 0.1s;
+}
+
+.lineage-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.lineage-table tbody tr:hover {
+  background: var(--surface2);
+}
+
+.lineage-table tbody tr.row-highlighted {
+  background: rgba(108, 142, 255, 0.08);
+  border-left: 2px solid var(--accent);
+}
+
+.lineage-table td {
+  padding: 0.65rem 1rem;
+  vertical-align: top;
+}
+
+/* column widths */
+.col-widget { width: 28%; }
+.col-endpoint { width: 24%; }
+.col-db { width: 48%; }
+
+.widget-name {
+  display: block;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.widget-component {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
+
+/* ── Endpoint badge ── */
+.endpoint-badge {
+  display: inline-block;
+  background: rgba(8, 145, 178, 0.15);
+  color: #67e8f9;
+  border: 1px solid rgba(8, 145, 178, 0.35);
+  border-radius: 4px;
+  padding: 0.2rem 0.55rem;
+  font-family: 'Menlo', 'Monaco', monospace;
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.endpoint-badge.missing {
+  background: rgba(239, 68, 68, 0.1);
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+/* ── DB tags ── */
+.db-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.db-tag {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(217, 119, 6, 0.12);
+  border: 1px solid rgba(217, 119, 6, 0.3);
+  border-radius: 4px;
+  padding: 0.15rem 0.45rem;
+  font-family: 'Menlo', 'Monaco', monospace;
+  font-size: 0.68rem;
+  white-space: nowrap;
+}
+
+.db-tag-table {
+  color: #fbbf24;
+  font-weight: 600;
+}
+
+.db-tag-column {
+  color: rgba(251, 191, 36, 0.65);
+}
+
+/* ── Coverage section ── */
+.coverage-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.coverage-header {
+  padding: 0.55rem 1rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+}
+
+.coverage-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+
+.coverage-group {
+  padding: 0.85rem 1rem;
+}
+
+.coverage-group:first-child {
+  border-right: 1px solid var(--border);
+}
+
+.coverage-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+
+.covered-label {
+  color: #4ade80;
+}
+
+.uncovered-label {
+  color: #f87171;
+}
+
+.coverage-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.table-tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 0.18rem 0.55rem;
+  font-family: 'Menlo', 'Monaco', monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  cursor: default;
+}
+
+.table-tag.covered {
+  background: rgba(21, 128, 61, 0.2);
+  border: 1px solid rgba(21, 128, 61, 0.4);
+  color: #86efac;
+}
+
+.table-tag.uncovered {
+  background: rgba(185, 28, 28, 0.2);
+  border: 1px solid rgba(185, 28, 28, 0.4);
+  color: #fca5a5;
+}
+
+/* ── Misc ── */
+.no-data {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+code {
+  font-family: 'Menlo', 'Monaco', monospace;
+  font-size: 0.85em;
+  background: var(--surface2);
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+}

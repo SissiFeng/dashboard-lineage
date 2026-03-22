@@ -1,0 +1,42 @@
+# ETL pipeline stages and the DB tables they write to.
+# Derived from battery-etl/app/src/battery_pipeline/stages/*.py code inspection.
+# This is the only part that requires manual maintenance when stage logic changes.
+
+stages:
+  - id: stage1_session_ingest
+    label: "Stage 1: Session Ingest"
+    file: app/src/battery_pipeline/stages/stage1_session_ingest.py
+    writes_to:
+      - session
+      - raw_file
+
+  - id: stage2_experiment_ingest
+    label: "Stage 2: Experiment Ingest"
+    file: app/src/battery_pipeline/stages/stage2_experiment_ingest.py
+    writes_to:
+      - experiment
+      - dc_measurement
+      - ac_measurement
+      - nimo_proposal
+      - sensor_log
+
+  - id: stage3_calculate
+    label: "Stage 3: Calculate KPIs"
+    file: app/src/battery_pipeline/stages/stage3_calculate.py
+    writes_to:
+      - dc_cycle
+      - coulombic_efficiency
+      - eis_drt_curve
+      - experiment_kpi
+
+  - id: stage4_summarize
+    label: "Stage 4: Summarize & Validate"
+    file: app/src/battery_pipeline/stages/stage4_summarize.py
+    writes_to:
+      - validation_result
+
+  - id: stage5_session_finalize
+    label: "Stage 5: Session Finalize"
+    file: app/src/battery_pipeline/stages/stage5_session_finalize.py
+    writes_to:
+      - session

@@ -1,0 +1,1909 @@
+{
+  "nodes": [
+    {
+      "id": "page:overview",
+      "type": "page",
+      "label": "Overview",
+      "metadata": {
+        "route": "/",
+        "file": "app/frontend/src/pages/Overview.tsx"
+      }
+    },
+    {
+      "id": "widget:overview:live_experiments_card",
+      "type": "widget",
+      "label": "Live Experiments",
+      "metadata": {
+        "page": "overview",
+        "component": "MetricCard",
+        "endpoint": "GET /overview",
+        "response_field": "throughput.live_experiments_total"
+      }
+    },
+    {
+      "id": "endpoint:GET:/overview",
+      "type": "endpoint",
+      "label": "GET /overview",
+      "metadata": {
+        "method": "GET",
+        "path": "/overview",
+        "service": "battery-dashboard"
+      }
+    },
+    {
+      "id": "api_field:endpoint:GET:/overview:throughput.live_experiments_total",
+      "type": "api_field",
+      "label": "throughput.live_experiments_total",
+      "metadata": {
+        "endpoint": "GET /overview",
+        "field_path": "throughput.live_experiments_total"
+      }
+    },
+    {
+      "id": "widget:overview:this_week_card",
+      "type": "widget",
+      "label": "This Week (Experiments)",
+      "metadata": {
+        "page": "overview",
+        "component": "MetricCard",
+        "endpoint": "GET /overview",
+        "response_field": "throughput.experiments_week"
+      }
+    },
+    {
+      "id": "api_field:endpoint:GET:/overview:throughput.experiments_week",
+      "type": "api_field",
+      "label": "throughput.experiments_week",
+      "metadata": {
+        "endpoint": "GET /overview",
+        "field_path": "throughput.experiments_week"
+      }
+    },
+    {
+      "id": "widget:overview:total_run_time_card",
+      "type": "widget",
+      "label": "Total Run Time",
+      "metadata": {
+        "page": "overview",
+        "component": "MetricCard",
+        "endpoint": "GET /overview",
+        "response_field": "throughput.total_run_hours"
+      }
+    },
+    {
+      "id": "api_field:endpoint:GET:/overview:throughput.total_run_hours",
+      "type": "api_field",
+      "label": "throughput.total_run_hours",
+      "metadata": {
+        "endpoint": "GET /overview",
+        "field_path": "throughput.total_run_hours"
+      }
+    },
+    {
+      "id": "widget:overview:current_campaign_card",
+      "type": "widget",
+      "label": "Current Campaign",
+      "metadata": {
+        "page": "overview",
+        "component": "MetricCard",
+        "endpoint": "GET /overview",
+        "response_field": "active_campaign.name"
+      }
+    },
+    {
+      "id": "api_field:endpoint:GET:/overview:active_campaign.name",
+      "type": "api_field",
+      "label": "active_campaign.name",
+      "metadata": {
+        "endpoint": "GET /overview",
+        "field_path": "active_campaign.name"
+      }
+    },
+    {
+      "id": "widget:overview:kpi_latest_ce",
+      "type": "widget",
+      "label": "KPI: Latest CE",
+      "metadata": {
+        "page": "overview",
+        "component": "KPIGauge",
+        "endpoint": "GET /overview",
+        "response_field": "kpi_snapshot.latest_ce"
+      }
+    },
+    {
+      "id": "api_field:endpoint:GET:/overview:kpi_snapshot.latest_ce",
+      "type": "api_field",
+      "label": "kpi_snapshot.latest_ce",
+      "metadata": {
+        "endpoint": "GET /overview",
+        "field_path": "kpi_snapshot.latest_ce"
+      }
+    },
+    {
+      "id": "widget:overview:kpi_best_ce",
+      "type": "widget",
+      "label": "KPI: Best CE",
+      "metadata": {
+        "page": "overview",
+        "component": "KPIGauge",
+        "endpoint": "GET /overview",
+        "response_field": "kpi_snapshot.best_ce"
+      }
+    },
+    {
+      "id": "api_field:endpoint:GET:/overview:kpi_snapshot.best_ce",
+      "type": "api_field",
+      "label": "kpi_snapshot.best_ce",
+      "metadata": {
+        "endpoint": "GET /overview",
+        "field_path": "kpi_snapshot.best_ce"
+      }
+    },
+    {
+      "id": "widget:overview:kpi_total_cycles",
+      "type": "widget",
+      "label": "KPI: Total Cycles",
+      "metadata": {
+        "page": "overview",
+        "component": "KPIGauge",
+        "endpoint": "GET /overview",
+        "response_field": "kpi_snapshot.metrics[Cycle Number].current"
+      }
+    },
+    {
+      "id": "api_field:endpoint:GET:/overview:kpi_snapshot.metrics[Cycle Number].current",
+      "type": "api_field",
+      "label": "kpi_snapshot.metrics[Cycle Number].current",
+      "metadata": {
+        "endpoint": "GET /overview",
+        "field_path": "kpi_snapshot.metrics[Cycle Number].current"
+      }
+    },
+    {
+      "id": "widget:overview:alerts_panel",
+      "type": "widget",
+      "label": "Open Alerts",
+      "metadata": {
+        "page": "overview",
+        "component": "AlertSummaryList",
+        "endpoint": "GET /overview",
+        "response_field": "alerts"
+      }
+    },
+    {
+      "id": "api_field:endpoint:GET:/overview:alerts",
+      "type": "api_field",
+      "label": "alerts",
+      "metadata": {
+        "endpoint": "GET /overview",
+        "field_path": "alerts"
+      }
+    },
+    {
+      "id": "widget:overview:session_alerts_panel",
+      "type": "widget",
+      "label": "Session Alert Cards",
+      "metadata": {
+        "page": "overview",
+        "component": "SessionAlertCard",
+        "endpoint": "GET /overview",
+        "response_field": "session_alerts"
+      }
+    },
+    {
+      "id": "api_field:endpoint:GET:/overview:session_alerts",
+      "type": "api_field",
+      "label": "session_alerts",
+      "metadata": {
+        "endpoint": "GET /overview",
+        "field_path": "session_alerts"
+      }
+    },
+    {
+      "id": "widget:overview:recent_passes_panel",
+      "type": "widget",
+      "label": "Recent Passing Sessions",
+      "metadata": {
+        "page": "overview",
+        "component": "RecentPassTile",
+        "endpoint": "GET /overview",
+        "response_field": "recent_passes"
+      }
+    },
+    {
+      "id": "api_field:endpoint:GET:/overview:recent_passes",
+      "type": "api_field",
+      "label": "recent_passes",
+      "metadata": {
+        "endpoint": "GET /overview",
+        "field_path": "recent_passes"
+      }
+    },
+    {
+      "id": "page:runs",
+      "type": "page",
+      "label": "Runs",
+      "metadata": {
+        "route": "/runs",
+        "file": "app/frontend/src/pages/Runs.tsx"
+      }
+    },
+    {
+      "id": "widget:runs:runs_table",
+      "type": "widget",
+      "label": "Runs Table",
+      "metadata": {
+        "page": "runs",
+        "component": "DataTable",
+        "endpoint": "GET /runs",
+        "response_field": "items"
+      }
+    },
+    {
+      "id": "endpoint:GET:/runs",
+      "type": "endpoint",
+      "label": "GET /runs",
+      "metadata": {
+        "method": "GET",
+        "path": "/runs",
+        "service": "battery-dashboard"
+      }
+    },
+    {
+      "id": "api_field:endpoint:GET:/runs:items",
+      "type": "api_field",
+      "label": "items",
+      "metadata": {
+        "endpoint": "GET /runs",
+        "field_path": "items"
+      }
+    },
+    {
+      "id": "widget:runs:runs_filter_substrate",
+      "type": "widget",
+      "label": "Filter: Substrate",
+      "metadata": {
+        "page": "runs",
+        "component": "FilterDropdown",
+        "endpoint": "GET /runs",
+        "response_field": "items"
+      }
+    },
+    {
+      "id": "page:run_detail",
+      "type": "page",
+      "label": "Run Detail",
+      "metadata": {
+        "route": "/runs/:sessionId",
+        "file": "app/frontend/src/pages/RunDetail.tsx"
+      }
+    },
+    {
+      "id": "widget:run_detail:experiment_list",
+      "type": "widget",
+      "label": "Experiment List",
+      "metadata": {
+        "page": "run_detail",
+        "component": "ExperimentTable",
+        "endpoint": "GET /runs/{session_id}",
+        "response_field": "experiments"
+      }
+    },
+    {
+      "id": "endpoint:GET:/runs/{session_id}",
+      "type": "endpoint",
+      "label": "GET /runs/{session_id}",
+      "metadata": {
+        "method": "GET",
+        "path": "/runs/{session_id}",
+        "service": "battery-dashboard"
+      }
+    },
+    {
+      "id": "api_field:endpoint:GET:/runs/{session_id}:experiments",
+      "type": "api_field",
+      "label": "experiments",
+      "metadata": {
+        "endpoint": "GET /runs/{session_id}",
+        "field_path": "experiments"
+      }
+    },
+    {
+      "id": "widget:run_detail:workflow_execution_canvas",
+      "type": "widget",
+      "label": "Workflow Execution",
+      "metadata": {
+        "page": "run_detail",
+        "component": "WorkflowCanvas",
+        "endpoint": "GET /runs/{session_id}/workflow",
+        "response_field": "executions"
+      }
+    },
+    {
+      "id": "endpoint:GET:/runs/{session_id}/workflow",
+      "type": "endpoint",
+      "label": "GET /runs/{session_id}/workflow",
+      "metadata": {
+        "method": "GET",
+        "path": "/runs/{session_id}/workflow",
+        "service": "battery-dashboard"
+      }
+    },
+    {
+      "id": "api_field:endpoint:GET:/runs/{session_id}/workflow:executions",
+      "type": "api_field",
+      "label": "executions",
+      "metadata": {
+        "endpoint": "GET /runs/{session_id}/workflow",
+        "field_path": "executions"
+      }
+    },
+    {
+      "id": "widget:run_detail:dc_measurement_chart",
+      "type": "widget",
+      "label": "DC Measurement Chart",
+      "metadata": {
+        "page": "run_detail",
+        "component": "TimeSeriesChart",
+        "endpoint": "GET /runs/{session_id}/measurement-data",
+        "response_field": "dc_measurements"
+      }
+    },
+    {
+      "id": "endpoint:GET:/runs/{session_id}/measurement-data",
+      "type": "endpoint",
+      "label": "GET /runs/{session_id}/measurement-data",
+      "metadata": {
+        "method": "GET",
+        "path": "/runs/{session_id}/measurement-data",
+        "service": "battery-dashboard"
+      }
+    },
+    {
+      "id": "api_field:endpoint:GET:/runs/{session_id}/measurement-data:dc_measurements",
+      "type": "api_field",
+      "label": "dc_measurements",
+      "metadata": {
+        "endpoint": "GET /runs/{session_id}/measurement-data",
+        "field_path": "dc_measurements"
+      }
+    },
+    {
+      "id": "widget:run_detail:cycle_data_chart",
+      "type": "widget",
+      "label": "Cycle Data Chart",
+      "metadata": {
+        "page": "run_detail",
+        "component": "CycleChart",
+        "endpoint": "GET /runs/{session_id}/cycle-data",
+        "response_field": "cycles"
+      }
+    },
+    {
+      "id": "endpoint:GET:/runs/{session_id}/cycle-data",
+      "type": "endpoint",
+      "label": "GET /runs/{session_id}/cycle-data",
+      "metadata": {
+        "method": "GET",
+        "path": "/runs/{session_id}/cycle-data",
+        "service": "battery-dashboard"
+      }
+    },
+    {
+      "id": "api_field:endpoint:GET:/runs/{session_id}/cycle-data:cycles",
+      "type": "api_field",
+      "label": "cycles",
+      "metadata": {
+        "endpoint": "GET /runs/{session_id}/cycle-data",
+        "field_path": "cycles"
+      }
+    },
+    {
+      "id": "widget:run_detail:nimo_kpi_panel",
+      "type": "widget",
+      "label": "NIMO KPI Panel",
+      "metadata": {
+        "page": "run_detail",
+        "component": "KPIPanel",
+        "endpoint": "GET /runs/{session_id}/nimo-kpi",
+        "response_field": "kpi"
+      }
+    },
+    {
+      "id": "endpoint:GET:/runs/{session_id}/nimo-kpi",
+      "type": "endpoint",
+      "label": "GET /runs/{session_id}/nimo-kpi",
+      "metadata": {
+        "method": "GET",
+        "path": "/runs/{session_id}/nimo-kpi",
+        "service": "battery-dashboard"
+      }
+    },
+    {
+      "id": "api_field:endpoint:GET:/runs/{session_id}/nimo-kpi:kpi",
+      "type": "api_field",
+      "label": "kpi",
+      "metadata": {
+        "endpoint": "GET /runs/{session_id}/nimo-kpi",
+        "field_path": "kpi"
+      }
+    },
+    {
+      "id": "widget:run_detail:drt_curve_chart",
+      "type": "widget",
+      "label": "DRT Curve",
+      "metadata": {
+        "page": "run_detail",
+        "component": "DRTChart",
+        "endpoint": "GET /runs/{session_id}/experiments/{experiment_number}/drt",
+        "response_field": "curve"
+      }
+    },
+    {
+      "id": "endpoint:GET:/runs/{session_id}/experiments/{experiment_number}/drt",
+      "type": "endpoint",
+      "label": "GET /runs/{session_id}/experiments/{experiment_number}/drt",
+      "metadata": {
+        "method": "GET",
+        "path": "/runs/{session_id}/experiments/{experiment_number}/drt",
+        "service": "battery-dashboard"
+      }
+    },
+    {
+      "id": "api_field:endpoint:GET:/runs/{session_id}/experiments/{experiment_number}/drt:curve",
+      "type": "api_field",
+      "label": "curve",
+      "metadata": {
+        "endpoint": "GET /runs/{session_id}/experiments/{experiment_number}/drt",
+        "field_path": "curve"
+      }
+    },
+    {
+      "id": "page:analysis",
+      "type": "page",
+      "label": "Analysis",
+      "metadata": {
+        "route": "/analysis",
+        "file": "app/frontend/src/pages/Analysis.tsx"
+      }
+    },
+    {
+      "id": "widget:analysis:ce_timeseries_chart",
+      "type": "widget",
+      "label": "CE Time Series",
+      "metadata": {
+        "page": "analysis",
+        "component": "LineChart",
+        "endpoint": "GET /kpi/ce/timeseries",
+        "response_field": "series"
+      }
+    },
+    {
+      "id": "endpoint:GET:/kpi/ce/timeseries",
+      "type": "endpoint",
+      "label": "GET /kpi/ce/timeseries",
+      "metadata": {
+        "method": "GET",
+        "path": "/kpi/ce/timeseries",
+        "service": "battery-dashboard"
+      }
+    },
+    {
+      "id": "api_field:endpoint:GET:/kpi/ce/timeseries:series",
+      "type": "api_field",
+      "label": "series",
+      "metadata": {
+        "endpoint": "GET /kpi/ce/timeseries",
+        "field_path": "series"
+      }
+    },
+    {
+      "id": "widget:analysis:analysis_summary_panel",
+      "type": "widget",
+      "label": "Analysis Summary",
+      "metadata": {
+        "page": "analysis",
+        "component": "SummaryPanel",
+        "endpoint": "GET /analysis",
+        "response_field": "substrates"
+      }
+    },
+    {
+      "id": "endpoint:GET:/analysis",
+      "type": "endpoint",
+      "label": "GET /analysis",
+      "metadata": {
+        "method": "GET",
+        "path": "/analysis",
+        "service": "battery-dashboard"
+      }
+    },
+    {
+      "id": "api_field:endpoint:GET:/analysis:substrates",
+      "type": "api_field",
+      "label": "substrates",
+      "metadata": {
+        "endpoint": "GET /analysis",
+        "field_path": "substrates"
+      }
+    },
+    {
+      "id": "widget:analysis:substrate_comparison_chart",
+      "type": "widget",
+      "label": "Substrate Comparison",
+      "metadata": {
+        "page": "analysis",
+        "component": "BarChart",
+        "endpoint": "GET /analysis/detail",
+        "response_field": "substrates"
+      }
+    },
+    {
+      "id": "endpoint:GET:/analysis/detail",
+      "type": "endpoint",
+      "label": "GET /analysis/detail",
+      "metadata": {
+        "method": "GET",
+        "path": "/analysis/detail",
+        "service": "battery-dashboard"
+      }
+    },
+    {
+      "id": "api_field:endpoint:GET:/analysis/detail:substrates",
+      "type": "api_field",
+      "label": "substrates",
+      "metadata": {
+        "endpoint": "GET /analysis/detail",
+        "field_path": "substrates"
+      }
+    },
+    {
+      "id": "page:alerts",
+      "type": "page",
+      "label": "Alerts",
+      "metadata": {
+        "route": "/alerts",
+        "file": "app/frontend/src/pages/Alerts.tsx"
+      }
+    },
+    {
+      "id": "widget:alerts:grouped_alerts_table",
+      "type": "widget",
+      "label": "Grouped Alerts",
+      "metadata": {
+        "page": "alerts",
+        "component": "AlertGroupTable",
+        "endpoint": "GET /alerts/grouped",
+        "response_field": "groups"
+      }
+    },
+    {
+      "id": "endpoint:GET:/alerts/grouped",
+      "type": "endpoint",
+      "label": "GET /alerts/grouped",
+      "metadata": {
+        "method": "GET",
+        "path": "/alerts/grouped",
+        "service": "battery-dashboard"
+      }
+    },
+    {
+      "id": "api_field:endpoint:GET:/alerts/grouped:groups",
+      "type": "api_field",
+      "label": "groups",
+      "metadata": {
+        "endpoint": "GET /alerts/grouped",
+        "field_path": "groups"
+      }
+    },
+    {
+      "id": "widget:alerts:session_alerts_table",
+      "type": "widget",
+      "label": "Session-Level Alerts",
+      "metadata": {
+        "page": "alerts",
+        "component": "SessionAlertCard",
+        "endpoint": "GET /alerts/sessions",
+        "response_field": "sessions"
+      }
+    },
+    {
+      "id": "endpoint:GET:/alerts/sessions",
+      "type": "endpoint",
+      "label": "GET /alerts/sessions",
+      "metadata": {
+        "method": "GET",
+        "path": "/alerts/sessions",
+        "service": "battery-dashboard"
+      }
+    },
+    {
+      "id": "api_field:endpoint:GET:/alerts/sessions:sessions",
+      "type": "api_field",
+      "label": "sessions",
+      "metadata": {
+        "endpoint": "GET /alerts/sessions",
+        "field_path": "sessions"
+      }
+    },
+    {
+      "id": "page:campaigns",
+      "type": "page",
+      "label": "Campaigns",
+      "metadata": {
+        "route": "/campaigns",
+        "file": "app/frontend/src/pages/Campaigns.tsx"
+      }
+    },
+    {
+      "id": "widget:campaigns:campaigns_list",
+      "type": "widget",
+      "label": "Campaigns List",
+      "metadata": {
+        "page": "campaigns",
+        "component": "CampaignCard",
+        "endpoint": "GET /campaigns",
+        "response_field": "items"
+      }
+    },
+    {
+      "id": "endpoint:GET:/campaigns",
+      "type": "endpoint",
+      "label": "GET /campaigns",
+      "metadata": {
+        "method": "GET",
+        "path": "/campaigns",
+        "service": "battery-dashboard"
+      }
+    },
+    {
+      "id": "api_field:endpoint:GET:/campaigns:items",
+      "type": "api_field",
+      "label": "items",
+      "metadata": {
+        "endpoint": "GET /campaigns",
+        "field_path": "items"
+      }
+    },
+    {
+      "id": "page:campaign_detail",
+      "type": "page",
+      "label": "Campaign Detail",
+      "metadata": {
+        "route": "/campaigns/:campaignId",
+        "file": "app/frontend/src/pages/CampaignDetail.tsx"
+      }
+    },
+    {
+      "id": "widget:campaign_detail:campaign_kpi_timeseries",
+      "type": "widget",
+      "label": "Campaign CE Timeseries",
+      "metadata": {
+        "page": "campaign_detail",
+        "component": "LineChart",
+        "endpoint": "GET /campaigns/{campaign_id}/kpi/timeseries",
+        "response_field": "series"
+      }
+    },
+    {
+      "id": "endpoint:GET:/campaigns/{campaign_id}/kpi/timeseries",
+      "type": "endpoint",
+      "label": "GET /campaigns/{campaign_id}/kpi/timeseries",
+      "metadata": {
+        "method": "GET",
+        "path": "/campaigns/{campaign_id}/kpi/timeseries",
+        "service": "battery-dashboard"
+      }
+    },
+    {
+      "id": "api_field:endpoint:GET:/campaigns/{campaign_id}/kpi/timeseries:series",
+      "type": "api_field",
+      "label": "series",
+      "metadata": {
+        "endpoint": "GET /campaigns/{campaign_id}/kpi/timeseries",
+        "field_path": "series"
+      }
+    },
+    {
+      "id": "widget:campaign_detail:campaign_runs_list",
+      "type": "widget",
+      "label": "Campaign Runs",
+      "metadata": {
+        "page": "campaign_detail",
+        "component": "RunsList",
+        "endpoint": "GET /campaigns/{campaign_id}/runs",
+        "response_field": "sessions"
+      }
+    },
+    {
+      "id": "endpoint:GET:/campaigns/{campaign_id}/runs",
+      "type": "endpoint",
+      "label": "GET /campaigns/{campaign_id}/runs",
+      "metadata": {
+        "method": "GET",
+        "path": "/campaigns/{campaign_id}/runs",
+        "service": "battery-dashboard"
+      }
+    },
+    {
+      "id": "api_field:endpoint:GET:/campaigns/{campaign_id}/runs:sessions",
+      "type": "api_field",
+      "label": "sessions",
+      "metadata": {
+        "endpoint": "GET /campaigns/{campaign_id}/runs",
+        "field_path": "sessions"
+      }
+    },
+    {
+      "id": "page:live_monitoring",
+      "type": "page",
+      "label": "Live Monitoring",
+      "metadata": {
+        "route": "/live",
+        "file": "app/frontend/src/pages/LiveMonitoring.tsx"
+      }
+    },
+    {
+      "id": "widget:live_monitoring:live_status_panel",
+      "type": "widget",
+      "label": "Live Status",
+      "metadata": {
+        "page": "live_monitoring",
+        "component": "LivePanel",
+        "endpoint": "GET /live",
+        "response_field": "current_session"
+      }
+    },
+    {
+      "id": "endpoint:GET:/live",
+      "type": "endpoint",
+      "label": "GET /live",
+      "metadata": {
+        "method": "GET",
+        "path": "/live",
+        "service": "battery-dashboard"
+      }
+    },
+    {
+      "id": "api_field:endpoint:GET:/live:current_session",
+      "type": "api_field",
+      "label": "current_session",
+      "metadata": {
+        "endpoint": "GET /live",
+        "field_path": "current_session"
+      }
+    },
+    {
+      "id": "page:experiment_compare",
+      "type": "page",
+      "label": "Experiment Compare",
+      "metadata": {
+        "route": "/compare",
+        "file": "app/frontend/src/pages/ExperimentCompare.tsx"
+      }
+    },
+    {
+      "id": "widget:experiment_compare:experiments_compare_table",
+      "type": "widget",
+      "label": "Experiment Comparison Table",
+      "metadata": {
+        "page": "experiment_compare",
+        "component": "CompareTable",
+        "endpoint": "GET /analysis/experiments",
+        "response_field": "experiments"
+      }
+    },
+    {
+      "id": "endpoint:GET:/analysis/experiments",
+      "type": "endpoint",
+      "label": "GET /analysis/experiments",
+      "metadata": {
+        "method": "GET",
+        "path": "/analysis/experiments",
+        "service": "battery-dashboard"
+      }
+    },
+    {
+      "id": "api_field:endpoint:GET:/analysis/experiments:experiments",
+      "type": "api_field",
+      "label": "experiments",
+      "metadata": {
+        "endpoint": "GET /analysis/experiments",
+        "field_path": "experiments"
+      }
+    },
+    {
+      "id": "page:semantic_search",
+      "type": "page",
+      "label": "Semantic Search",
+      "metadata": {
+        "route": "/search",
+        "file": "app/frontend/src/pages/SemanticSearch.tsx"
+      }
+    },
+    {
+      "id": "widget:semantic_search:nl_search_results",
+      "type": "widget",
+      "label": "Natural Language Search Results",
+      "metadata": {
+        "page": "semantic_search",
+        "component": "SearchResultTable",
+        "endpoint": "POST /search/natural-language",
+        "response_field": "rows"
+      }
+    },
+    {
+      "id": "endpoint:POST:/search/natural-language",
+      "type": "endpoint",
+      "label": "POST /search/natural-language",
+      "metadata": {
+        "method": "POST",
+        "path": "/search/natural-language",
+        "service": "battery-dashboard"
+      }
+    },
+    {
+      "id": "api_field:endpoint:POST:/search/natural-language:rows",
+      "type": "api_field",
+      "label": "rows",
+      "metadata": {
+        "endpoint": "POST /search/natural-language",
+        "field_path": "rows"
+      }
+    },
+    {
+      "id": "widget:semantic_search:similar_experiments_panel",
+      "type": "widget",
+      "label": "Similar Experiments",
+      "metadata": {
+        "page": "semantic_search",
+        "component": "SimilarExpCard",
+        "endpoint": "GET /embeddings/similar-experiments/{session_id}",
+        "response_field": "experiments"
+      }
+    },
+    {
+      "id": "endpoint:GET:/embeddings/similar-experiments/{session_id}",
+      "type": "endpoint",
+      "label": "GET /embeddings/similar-experiments/{session_id}",
+      "metadata": {
+        "method": "GET",
+        "path": "/embeddings/similar-experiments/{session_id}",
+        "service": "battery-dashboard"
+      }
+    },
+    {
+      "id": "api_field:endpoint:GET:/embeddings/similar-experiments/{session_id}:experiments",
+      "type": "api_field",
+      "label": "experiments",
+      "metadata": {
+        "endpoint": "GET /embeddings/similar-experiments/{session_id}",
+        "field_path": "experiments"
+      }
+    },
+    {
+      "id": "page:admin",
+      "type": "page",
+      "label": "Admin",
+      "metadata": {
+        "route": "/admin",
+        "file": "app/frontend/src/pages/Admin.tsx"
+      }
+    },
+    {
+      "id": "widget:admin:admin_sessions_table",
+      "type": "widget",
+      "label": "All Sessions",
+      "metadata": {
+        "page": "admin",
+        "component": "AdminTable",
+        "endpoint": "GET /admin/sessions",
+        "response_field": "sessions"
+      }
+    },
+    {
+      "id": "endpoint:GET:/admin/sessions",
+      "type": "endpoint",
+      "label": "GET /admin/sessions",
+      "metadata": {
+        "method": "GET",
+        "path": "/admin/sessions",
+        "service": "battery-dashboard"
+      }
+    },
+    {
+      "id": "api_field:endpoint:GET:/admin/sessions:sessions",
+      "type": "api_field",
+      "label": "sessions",
+      "metadata": {
+        "endpoint": "GET /admin/sessions",
+        "field_path": "sessions"
+      }
+    },
+    {
+      "id": "etl_stage:stage1_session_ingest",
+      "type": "etl_stage",
+      "label": "Stage 1: Session Ingest",
+      "metadata": {
+        "file": "app/src/battery_pipeline/stages/stage1_session_ingest.py",
+        "writes_to": [
+          "session",
+          "raw_file"
+        ]
+      }
+    },
+    {
+      "id": "etl_stage:stage2_experiment_ingest",
+      "type": "etl_stage",
+      "label": "Stage 2: Experiment Ingest",
+      "metadata": {
+        "file": "app/src/battery_pipeline/stages/stage2_experiment_ingest.py",
+        "writes_to": [
+          "experiment",
+          "dc_measurement",
+          "ac_measurement",
+          "nimo_proposal",
+          "sensor_log"
+        ]
+      }
+    },
+    {
+      "id": "etl_stage:stage3_calculate",
+      "type": "etl_stage",
+      "label": "Stage 3: Calculate KPIs",
+      "metadata": {
+        "file": "app/src/battery_pipeline/stages/stage3_calculate.py",
+        "writes_to": [
+          "dc_cycle",
+          "coulombic_efficiency",
+          "eis_drt_curve",
+          "experiment_kpi"
+        ]
+      }
+    },
+    {
+      "id": "etl_stage:stage4_summarize",
+      "type": "etl_stage",
+      "label": "Stage 4: Summarize & Validate",
+      "metadata": {
+        "file": "app/src/battery_pipeline/stages/stage4_summarize.py",
+        "writes_to": [
+          "validation_result"
+        ]
+      }
+    },
+    {
+      "id": "etl_stage:stage5_session_finalize",
+      "type": "etl_stage",
+      "label": "Stage 5: Session Finalize",
+      "metadata": {
+        "file": "app/src/battery_pipeline/stages/stage5_session_finalize.py",
+        "writes_to": [
+          "session"
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "page:overview",
+      "target": "widget:overview:live_experiments_card",
+      "relation": "contains",
+      "metadata": {}
+    },
+    {
+      "source": "widget:overview:live_experiments_card",
+      "target": "endpoint:GET:/overview",
+      "relation": "calls",
+      "metadata": {}
+    },
+    {
+      "source": "endpoint:GET:/overview",
+      "target": "api_field:endpoint:GET:/overview:throughput.live_experiments_total",
+      "relation": "returns",
+      "metadata": {}
+    },
+    {
+      "source": "api_field:endpoint:GET:/overview:throughput.live_experiments_total",
+      "target": "db_column:db_table:session:status",
+      "relation": "reads_from",
+      "metadata": {
+        "grain": "session",
+        "note": "COUNT of experiments across sessions with status='running'"
+      }
+    },
+    {
+      "source": "page:overview",
+      "target": "widget:overview:this_week_card",
+      "relation": "contains",
+      "metadata": {}
+    },
+    {
+      "source": "widget:overview:this_week_card",
+      "target": "endpoint:GET:/overview",
+      "relation": "calls",
+      "metadata": {}
+    },
+    {
+      "source": "endpoint:GET:/overview",
+      "target": "api_field:endpoint:GET:/overview:throughput.experiments_week",
+      "relation": "returns",
+      "metadata": {}
+    },
+    {
+      "source": "api_field:endpoint:GET:/overview:throughput.experiments_week",
+      "target": "db_column:db_table:experiment:session_id",
+      "relation": "reads_from",
+      "metadata": {
+        "grain": "experiment",
+        "note": "COUNT of experiments in current Sunday–Saturday window"
+      }
+    },
+    {
+      "source": "page:overview",
+      "target": "widget:overview:total_run_time_card",
+      "relation": "contains",
+      "metadata": {}
+    },
+    {
+      "source": "widget:overview:total_run_time_card",
+      "target": "endpoint:GET:/overview",
+      "relation": "calls",
+      "metadata": {}
+    },
+    {
+      "source": "endpoint:GET:/overview",
+      "target": "api_field:endpoint:GET:/overview:throughput.total_run_hours",
+      "relation": "returns",
+      "metadata": {}
+    },
+    {
+      "source": "api_field:endpoint:GET:/overview:throughput.total_run_hours",
+      "target": "db_column:db_table:experiment:end_time",
+      "relation": "reads_from",
+      "metadata": {
+        "grain": "experiment",
+        "note": "SUM of (end_time - start_time) across all finished experiments"
+      }
+    },
+    {
+      "source": "page:overview",
+      "target": "widget:overview:current_campaign_card",
+      "relation": "contains",
+      "metadata": {}
+    },
+    {
+      "source": "widget:overview:current_campaign_card",
+      "target": "endpoint:GET:/overview",
+      "relation": "calls",
+      "metadata": {}
+    },
+    {
+      "source": "endpoint:GET:/overview",
+      "target": "api_field:endpoint:GET:/overview:active_campaign.name",
+      "relation": "returns",
+      "metadata": {}
+    },
+    {
+      "source": "api_field:endpoint:GET:/overview:active_campaign.name",
+      "target": "db_column:db_table:campaign:status",
+      "relation": "reads_from",
+      "metadata": {
+        "grain": "campaign",
+        "note": "Most recent campaign with status='active'"
+      }
+    },
+    {
+      "source": "page:overview",
+      "target": "widget:overview:kpi_latest_ce",
+      "relation": "contains",
+      "metadata": {}
+    },
+    {
+      "source": "widget:overview:kpi_latest_ce",
+      "target": "endpoint:GET:/overview",
+      "relation": "calls",
+      "metadata": {}
+    },
+    {
+      "source": "endpoint:GET:/overview",
+      "target": "api_field:endpoint:GET:/overview:kpi_snapshot.latest_ce",
+      "relation": "returns",
+      "metadata": {}
+    },
+    {
+      "source": "api_field:endpoint:GET:/overview:kpi_snapshot.latest_ce",
+      "target": "db_column:db_table:experiment_kpi:ce_mean",
+      "relation": "reads_from",
+      "metadata": {
+        "grain": "experiment",
+        "note": "Most recent ce_mean ordered by experiment start_time DESC"
+      }
+    },
+    {
+      "source": "page:overview",
+      "target": "widget:overview:kpi_best_ce",
+      "relation": "contains",
+      "metadata": {}
+    },
+    {
+      "source": "widget:overview:kpi_best_ce",
+      "target": "endpoint:GET:/overview",
+      "relation": "calls",
+      "metadata": {}
+    },
+    {
+      "source": "endpoint:GET:/overview",
+      "target": "api_field:endpoint:GET:/overview:kpi_snapshot.best_ce",
+      "relation": "returns",
+      "metadata": {}
+    },
+    {
+      "source": "api_field:endpoint:GET:/overview:kpi_snapshot.best_ce",
+      "target": "db_column:db_table:experiment_kpi:ce_mean",
+      "relation": "reads_from",
+      "metadata": {
+        "grain": "experiment",
+        "note": "MAX(ce_mean) across all experiments"
+      }
+    },
+    {
+      "source": "page:overview",
+      "target": "widget:overview:kpi_total_cycles",
+      "relation": "contains",
+      "metadata": {}
+    },
+    {
+      "source": "widget:overview:kpi_total_cycles",
+      "target": "endpoint:GET:/overview",
+      "relation": "calls",
+      "metadata": {}
+    },
+    {
+      "source": "endpoint:GET:/overview",
+      "target": "api_field:endpoint:GET:/overview:kpi_snapshot.metrics[Cycle Number].current",
+      "relation": "returns",
+      "metadata": {}
+    },
+    {
+      "source": "api_field:endpoint:GET:/overview:kpi_snapshot.metrics[Cycle Number].current",
+      "target": "db_column:db_table:experiment_kpi:num_cycles",
+      "relation": "reads_from",
+      "metadata": {
+        "grain": "experiment",
+        "note": "SUM(num_cycles) across all experiments"
+      }
+    },
+    {
+      "source": "page:overview",
+      "target": "widget:overview:alerts_panel",
+      "relation": "contains",
+      "metadata": {}
+    },
+    {
+      "source": "widget:overview:alerts_panel",
+      "target": "endpoint:GET:/overview",
+      "relation": "calls",
+      "metadata": {}
+    },
+    {
+      "source": "endpoint:GET:/overview",
+      "target": "api_field:endpoint:GET:/overview:alerts",
+      "relation": "returns",
+      "metadata": {}
+    },
+    {
+      "source": "api_field:endpoint:GET:/overview:alerts",
+      "target": "db_column:db_table:validation_result:gate_status",
+      "relation": "reads_from",
+      "metadata": {
+        "grain": "validation_check",
+        "note": "Open validation results where gate_status IN ('fail','warning')"
+      }
+    },
+    {
+      "source": "page:overview",
+      "target": "widget:overview:session_alerts_panel",
+      "relation": "contains",
+      "metadata": {}
+    },
+    {
+      "source": "widget:overview:session_alerts_panel",
+      "target": "endpoint:GET:/overview",
+      "relation": "calls",
+      "metadata": {}
+    },
+    {
+      "source": "endpoint:GET:/overview",
+      "target": "api_field:endpoint:GET:/overview:session_alerts",
+      "relation": "returns",
+      "metadata": {}
+    },
+    {
+      "source": "api_field:endpoint:GET:/overview:session_alerts",
+      "target": "db_column:db_table:validation_result:session_id",
+      "relation": "reads_from",
+      "metadata": {
+        "grain": "session",
+        "note": "Per-session aggregation of open validation failures"
+      }
+    },
+    {
+      "source": "page:overview",
+      "target": "widget:overview:recent_passes_panel",
+      "relation": "contains",
+      "metadata": {}
+    },
+    {
+      "source": "widget:overview:recent_passes_panel",
+      "target": "endpoint:GET:/overview",
+      "relation": "calls",
+      "metadata": {}
+    },
+    {
+      "source": "endpoint:GET:/overview",
+      "target": "api_field:endpoint:GET:/overview:recent_passes",
+      "relation": "returns",
+      "metadata": {}
+    },
+    {
+      "source": "api_field:endpoint:GET:/overview:recent_passes",
+      "target": "db_column:db_table:session:data_quality_status",
+      "relation": "reads_from",
+      "metadata": {
+        "grain": "session",
+        "note": "Sessions where data_quality_status='pass', ordered by start_time DESC"
+      }
+    },
+    {
+      "source": "page:runs",
+      "target": "widget:runs:runs_table",
+      "relation": "contains",
+      "metadata": {}
+    },
+    {
+      "source": "widget:runs:runs_table",
+      "target": "endpoint:GET:/runs",
+      "relation": "calls",
+      "metadata": {}
+    },
+    {
+      "source": "endpoint:GET:/runs",
+      "target": "api_field:endpoint:GET:/runs:items",
+      "relation": "returns",
+      "metadata": {}
+    },
+    {
+      "source": "api_field:endpoint:GET:/runs:items",
+      "target": "db_column:db_table:session:session_name",
+      "relation": "reads_from",
+      "metadata": {
+        "grain": "session",
+        "note": ""
+      }
+    },
+    {
+      "source": "page:runs",
+      "target": "widget:runs:runs_filter_substrate",
+      "relation": "contains",
+      "metadata": {}
+    },
+    {
+      "source": "widget:runs:runs_filter_substrate",
+      "target": "endpoint:GET:/runs",
+      "relation": "calls",
+      "metadata": {}
+    },
+    {
+      "source": "api_field:endpoint:GET:/runs:items",
+      "target": "db_column:db_table:session:substrate_type",
+      "relation": "reads_from",
+      "metadata": {
+        "grain": "session",
+        "note": ""
+      }
+    },
+    {
+      "source": "page:run_detail",
+      "target": "widget:run_detail:experiment_list",
+      "relation": "contains",
+      "metadata": {}
+    },
+    {
+      "source": "widget:run_detail:experiment_list",
+      "target": "endpoint:GET:/runs/{session_id}",
+      "relation": "calls",
+      "metadata": {}
+    },
+    {
+      "source": "endpoint:GET:/runs/{session_id}",
+      "target": "api_field:endpoint:GET:/runs/{session_id}:experiments",
+      "relation": "returns",
+      "metadata": {}
+    },
+    {
+      "source": "api_field:endpoint:GET:/runs/{session_id}:experiments",
+      "target": "db_column:db_table:experiment:experiment_number",
+      "relation": "reads_from",
+      "metadata": {
+        "grain": "experiment",
+        "note": ""
+      }
+    },
+    {
+      "source": "page:run_detail",
+      "target": "widget:run_detail:workflow_execution_canvas",
+      "relation": "contains",
+      "metadata": {}
+    },
+    {
+      "source": "widget:run_detail:workflow_execution_canvas",
+      "target": "endpoint:GET:/runs/{session_id}/workflow",
+      "relation": "calls",
+      "metadata": {}
+    },
+    {
+      "source": "endpoint:GET:/runs/{session_id}/workflow",
+      "target": "api_field:endpoint:GET:/runs/{session_id}/workflow:executions",
+      "relation": "returns",
+      "metadata": {}
+    },
+    {
+      "source": "api_field:endpoint:GET:/runs/{session_id}/workflow:executions",
+      "target": "db_column:db_table:workflow_execution:step_id",
+      "relation": "reads_from",
+      "metadata": {
+        "grain": "step",
+        "note": ""
+      }
+    },
+    {
+      "source": "page:run_detail",
+      "target": "widget:run_detail:dc_measurement_chart",
+      "relation": "contains",
+      "metadata": {}
+    },
+    {
+      "source": "widget:run_detail:dc_measurement_chart",
+      "target": "endpoint:GET:/runs/{session_id}/measurement-data",
+      "relation": "calls",
+      "metadata": {}
+    },
+    {
+      "source": "endpoint:GET:/runs/{session_id}/measurement-data",
+      "target": "api_field:endpoint:GET:/runs/{session_id}/measurement-data:dc_measurements",
+      "relation": "returns",
+      "metadata": {}
+    },
+    {
+      "source": "api_field:endpoint:GET:/runs/{session_id}/measurement-data:dc_measurements",
+      "target": "db_column:db_table:dc_measurement:current_a",
+      "relation": "reads_from",
+      "metadata": {
+        "grain": "measurement",
+        "note": ""
+      }
+    },
+    {
+      "source": "page:run_detail",
+      "target": "widget:run_detail:cycle_data_chart",
+      "relation": "contains",
+      "metadata": {}
+    },
+    {
+      "source": "widget:run_detail:cycle_data_chart",
+      "target": "endpoint:GET:/runs/{session_id}/cycle-data",
+      "relation": "calls",
+      "metadata": {}
+    },
+    {
+      "source": "endpoint:GET:/runs/{session_id}/cycle-data",
+      "target": "api_field:endpoint:GET:/runs/{session_id}/cycle-data:cycles",
+      "relation": "returns",
+      "metadata": {}
+    },
+    {
+      "source": "api_field:endpoint:GET:/runs/{session_id}/cycle-data:cycles",
+      "target": "db_column:db_table:dc_cycle:ce_value",
+      "relation": "reads_from",
+      "metadata": {
+        "grain": "cycle",
+        "note": ""
+      }
+    },
+    {
+      "source": "page:run_detail",
+      "target": "widget:run_detail:nimo_kpi_panel",
+      "relation": "contains",
+      "metadata": {}
+    },
+    {
+      "source": "widget:run_detail:nimo_kpi_panel",
+      "target": "endpoint:GET:/runs/{session_id}/nimo-kpi",
+      "relation": "calls",
+      "metadata": {}
+    },
+    {
+      "source": "endpoint:GET:/runs/{session_id}/nimo-kpi",
+      "target": "api_field:endpoint:GET:/runs/{session_id}/nimo-kpi:kpi",
+      "relation": "returns",
+      "metadata": {}
+    },
+    {
+      "source": "api_field:endpoint:GET:/runs/{session_id}/nimo-kpi:kpi",
+      "target": "db_column:db_table:experiment_kpi:ce_mean",
+      "relation": "reads_from",
+      "metadata": {
+        "grain": "experiment",
+        "note": ""
+      }
+    },
+    {
+      "source": "page:run_detail",
+      "target": "widget:run_detail:drt_curve_chart",
+      "relation": "contains",
+      "metadata": {}
+    },
+    {
+      "source": "widget:run_detail:drt_curve_chart",
+      "target": "endpoint:GET:/runs/{session_id}/experiments/{experiment_number}/drt",
+      "relation": "calls",
+      "metadata": {}
+    },
+    {
+      "source": "endpoint:GET:/runs/{session_id}/experiments/{experiment_number}/drt",
+      "target": "api_field:endpoint:GET:/runs/{session_id}/experiments/{experiment_number}/drt:curve",
+      "relation": "returns",
+      "metadata": {}
+    },
+    {
+      "source": "api_field:endpoint:GET:/runs/{session_id}/experiments/{experiment_number}/drt:curve",
+      "target": "db_column:db_table:eis_drt_curve:tau_s",
+      "relation": "reads_from",
+      "metadata": {
+        "grain": "experiment",
+        "note": ""
+      }
+    },
+    {
+      "source": "page:analysis",
+      "target": "widget:analysis:ce_timeseries_chart",
+      "relation": "contains",
+      "metadata": {}
+    },
+    {
+      "source": "widget:analysis:ce_timeseries_chart",
+      "target": "endpoint:GET:/kpi/ce/timeseries",
+      "relation": "calls",
+      "metadata": {}
+    },
+    {
+      "source": "endpoint:GET:/kpi/ce/timeseries",
+      "target": "api_field:endpoint:GET:/kpi/ce/timeseries:series",
+      "relation": "returns",
+      "metadata": {}
+    },
+    {
+      "source": "api_field:endpoint:GET:/kpi/ce/timeseries:series",
+      "target": "db_column:db_view:mv_ce_trend:ce_mean",
+      "relation": "reads_from",
+      "metadata": {
+        "grain": "experiment",
+        "note": "Pre-computed rolling CE trend materialized view; refreshed by stage5"
+      }
+    },
+    {
+      "source": "page:analysis",
+      "target": "widget:analysis:analysis_summary_panel",
+      "relation": "contains",
+      "metadata": {}
+    },
+    {
+      "source": "widget:analysis:analysis_summary_panel",
+      "target": "endpoint:GET:/analysis",
+      "relation": "calls",
+      "metadata": {}
+    },
+    {
+      "source": "endpoint:GET:/analysis",
+      "target": "api_field:endpoint:GET:/analysis:substrates",
+      "relation": "returns",
+      "metadata": {}
+    },
+    {
+      "source": "api_field:endpoint:GET:/analysis:substrates",
+      "target": "db_column:db_table:experiment_kpi:ce_mean",
+      "relation": "reads_from",
+      "metadata": {
+        "grain": "experiment",
+        "note": ""
+      }
+    },
+    {
+      "source": "page:analysis",
+      "target": "widget:analysis:substrate_comparison_chart",
+      "relation": "contains",
+      "metadata": {}
+    },
+    {
+      "source": "widget:analysis:substrate_comparison_chart",
+      "target": "endpoint:GET:/analysis/detail",
+      "relation": "calls",
+      "metadata": {}
+    },
+    {
+      "source": "endpoint:GET:/analysis/detail",
+      "target": "api_field:endpoint:GET:/analysis/detail:substrates",
+      "relation": "returns",
+      "metadata": {}
+    },
+    {
+      "source": "api_field:endpoint:GET:/analysis/detail:substrates",
+      "target": "db_column:db_view:mv_recipe_comparison:mean_ce",
+      "relation": "reads_from",
+      "metadata": {
+        "grain": "recipe",
+        "note": "CE stats grouped by recipe_hash (full additive formulation)"
+      }
+    },
+    {
+      "source": "page:alerts",
+      "target": "widget:alerts:grouped_alerts_table",
+      "relation": "contains",
+      "metadata": {}
+    },
+    {
+      "source": "widget:alerts:grouped_alerts_table",
+      "target": "endpoint:GET:/alerts/grouped",
+      "relation": "calls",
+      "metadata": {}
+    },
+    {
+      "source": "endpoint:GET:/alerts/grouped",
+      "target": "api_field:endpoint:GET:/alerts/grouped:groups",
+      "relation": "returns",
+      "metadata": {}
+    },
+    {
+      "source": "api_field:endpoint:GET:/alerts/grouped:groups",
+      "target": "db_column:db_table:validation_result:gate_status",
+      "relation": "reads_from",
+      "metadata": {
+        "grain": "validation_check",
+        "note": ""
+      }
+    },
+    {
+      "source": "page:alerts",
+      "target": "widget:alerts:session_alerts_table",
+      "relation": "contains",
+      "metadata": {}
+    },
+    {
+      "source": "widget:alerts:session_alerts_table",
+      "target": "endpoint:GET:/alerts/sessions",
+      "relation": "calls",
+      "metadata": {}
+    },
+    {
+      "source": "endpoint:GET:/alerts/sessions",
+      "target": "api_field:endpoint:GET:/alerts/sessions:sessions",
+      "relation": "returns",
+      "metadata": {}
+    },
+    {
+      "source": "api_field:endpoint:GET:/alerts/sessions:sessions",
+      "target": "db_column:db_table:validation_result:session_id",
+      "relation": "reads_from",
+      "metadata": {
+        "grain": "session",
+        "note": ""
+      }
+    },
+    {
+      "source": "page:campaigns",
+      "target": "widget:campaigns:campaigns_list",
+      "relation": "contains",
+      "metadata": {}
+    },
+    {
+      "source": "widget:campaigns:campaigns_list",
+      "target": "endpoint:GET:/campaigns",
+      "relation": "calls",
+      "metadata": {}
+    },
+    {
+      "source": "endpoint:GET:/campaigns",
+      "target": "api_field:endpoint:GET:/campaigns:items",
+      "relation": "returns",
+      "metadata": {}
+    },
+    {
+      "source": "api_field:endpoint:GET:/campaigns:items",
+      "target": "db_column:db_table:campaign:campaign_id",
+      "relation": "reads_from",
+      "metadata": {
+        "grain": "campaign",
+        "note": ""
+      }
+    },
+    {
+      "source": "page:campaign_detail",
+      "target": "widget:campaign_detail:campaign_kpi_timeseries",
+      "relation": "contains",
+      "metadata": {}
+    },
+    {
+      "source": "widget:campaign_detail:campaign_kpi_timeseries",
+      "target": "endpoint:GET:/campaigns/{campaign_id}/kpi/timeseries",
+      "relation": "calls",
+      "metadata": {}
+    },
+    {
+      "source": "endpoint:GET:/campaigns/{campaign_id}/kpi/timeseries",
+      "target": "api_field:endpoint:GET:/campaigns/{campaign_id}/kpi/timeseries:series",
+      "relation": "returns",
+      "metadata": {}
+    },
+    {
+      "source": "api_field:endpoint:GET:/campaigns/{campaign_id}/kpi/timeseries:series",
+      "target": "db_column:db_table:experiment_kpi:ce_mean",
+      "relation": "reads_from",
+      "metadata": {
+        "grain": "experiment",
+        "note": ""
+      }
+    },
+    {
+      "source": "page:campaign_detail",
+      "target": "widget:campaign_detail:campaign_runs_list",
+      "relation": "contains",
+      "metadata": {}
+    },
+    {
+      "source": "widget:campaign_detail:campaign_runs_list",
+      "target": "endpoint:GET:/campaigns/{campaign_id}/runs",
+      "relation": "calls",
+      "metadata": {}
+    },
+    {
+      "source": "endpoint:GET:/campaigns/{campaign_id}/runs",
+      "target": "api_field:endpoint:GET:/campaigns/{campaign_id}/runs:sessions",
+      "relation": "returns",
+      "metadata": {}
+    },
+    {
+      "source": "api_field:endpoint:GET:/campaigns/{campaign_id}/runs:sessions",
+      "target": "db_column:db_table:session:session_id",
+      "relation": "reads_from",
+      "metadata": {
+        "grain": "session",
+        "note": ""
+      }
+    },
+    {
+      "source": "page:live_monitoring",
+      "target": "widget:live_monitoring:live_status_panel",
+      "relation": "contains",
+      "metadata": {}
+    },
+    {
+      "source": "widget:live_monitoring:live_status_panel",
+      "target": "endpoint:GET:/live",
+      "relation": "calls",
+      "metadata": {}
+    },
+    {
+      "source": "endpoint:GET:/live",
+      "target": "api_field:endpoint:GET:/live:current_session",
+      "relation": "returns",
+      "metadata": {}
+    },
+    {
+      "source": "api_field:endpoint:GET:/live:current_session",
+      "target": "db_column:db_table:session:status",
+      "relation": "reads_from",
+      "metadata": {
+        "grain": "session",
+        "note": ""
+      }
+    },
+    {
+      "source": "page:experiment_compare",
+      "target": "widget:experiment_compare:experiments_compare_table",
+      "relation": "contains",
+      "metadata": {}
+    },
+    {
+      "source": "widget:experiment_compare:experiments_compare_table",
+      "target": "endpoint:GET:/analysis/experiments",
+      "relation": "calls",
+      "metadata": {}
+    },
+    {
+      "source": "endpoint:GET:/analysis/experiments",
+      "target": "api_field:endpoint:GET:/analysis/experiments:experiments",
+      "relation": "returns",
+      "metadata": {}
+    },
+    {
+      "source": "api_field:endpoint:GET:/analysis/experiments:experiments",
+      "target": "db_column:db_view:mv_experiment_detail:mean_ce",
+      "relation": "reads_from",
+      "metadata": {
+        "grain": "experiment",
+        "note": ""
+      }
+    },
+    {
+      "source": "page:semantic_search",
+      "target": "widget:semantic_search:nl_search_results",
+      "relation": "contains",
+      "metadata": {}
+    },
+    {
+      "source": "widget:semantic_search:nl_search_results",
+      "target": "endpoint:POST:/search/natural-language",
+      "relation": "calls",
+      "metadata": {}
+    },
+    {
+      "source": "endpoint:POST:/search/natural-language",
+      "target": "api_field:endpoint:POST:/search/natural-language:rows",
+      "relation": "returns",
+      "metadata": {}
+    },
+    {
+      "source": "api_field:endpoint:POST:/search/natural-language:rows",
+      "target": "db_column:db_table:session:session_name",
+      "relation": "reads_from",
+      "metadata": {
+        "grain": "session",
+        "note": "Text-to-SQL; actual table varies by query"
+      }
+    },
+    {
+      "source": "page:semantic_search",
+      "target": "widget:semantic_search:similar_experiments_panel",
+      "relation": "contains",
+      "metadata": {}
+    },
+    {
+      "source": "widget:semantic_search:similar_experiments_panel",
+      "target": "endpoint:GET:/embeddings/similar-experiments/{session_id}",
+      "relation": "calls",
+      "metadata": {}
+    },
+    {
+      "source": "endpoint:GET:/embeddings/similar-experiments/{session_id}",
+      "target": "api_field:endpoint:GET:/embeddings/similar-experiments/{session_id}:experiments",
+      "relation": "returns",
+      "metadata": {}
+    },
+    {
+      "source": "api_field:endpoint:GET:/embeddings/similar-experiments/{session_id}:experiments",
+      "target": "db_column:db_table:embedding:embedding_vector",
+      "relation": "reads_from",
+      "metadata": {
+        "grain": "experiment",
+        "note": "Vector similarity over experiment embeddings"
+      }
+    },
+    {
+      "source": "page:admin",
+      "target": "widget:admin:admin_sessions_table",
+      "relation": "contains",
+      "metadata": {}
+    },
+    {
+      "source": "widget:admin:admin_sessions_table",
+      "target": "endpoint:GET:/admin/sessions",
+      "relation": "calls",
+      "metadata": {}
+    },
+    {
+      "source": "endpoint:GET:/admin/sessions",
+      "target": "api_field:endpoint:GET:/admin/sessions:sessions",
+      "relation": "returns",
+      "metadata": {}
+    },
+    {
+      "source": "api_field:endpoint:GET:/admin/sessions:sessions",
+      "target": "db_column:db_table:session:session_id",
+      "relation": "reads_from",
+      "metadata": {
+        "grain": "session",
+        "note": ""
+      }
+    },
+    {
+      "source": "etl_stage:stage1_session_ingest",
+      "target": "db_table:session",
+      "relation": "writes_to",
+      "metadata": {}
+    },
+    {
+      "source": "etl_stage:stage1_session_ingest",
+      "target": "db_table:raw_file",
+      "relation": "writes_to",
+      "metadata": {}
+    },
+    {
+      "source": "etl_stage:stage2_experiment_ingest",
+      "target": "db_table:experiment",
+      "relation": "writes_to",
+      "metadata": {}
+    },
+    {
+      "source": "etl_stage:stage2_experiment_ingest",
+      "target": "db_table:dc_measurement",
+      "relation": "writes_to",
+      "metadata": {}
+    },
+    {
+      "source": "etl_stage:stage2_experiment_ingest",
+      "target": "db_table:ac_measurement",
+      "relation": "writes_to",
+      "metadata": {}
+    },
+    {
+      "source": "etl_stage:stage2_experiment_ingest",
+      "target": "db_table:nimo_proposal",
+      "relation": "writes_to",
+      "metadata": {}
+    },
+    {
+      "source": "etl_stage:stage2_experiment_ingest",
+      "target": "db_table:sensor_log",
+      "relation": "writes_to",
+      "metadata": {}
+    },
+    {
+      "source": "etl_stage:stage3_calculate",
+      "target": "db_table:dc_cycle",
+      "relation": "writes_to",
+      "metadata": {}
+    },
+    {
+      "source": "etl_stage:stage3_calculate",
+      "target": "db_table:coulombic_efficiency",
+      "relation": "writes_to",
+      "metadata": {}
+    },
+    {
+      "source": "etl_stage:stage3_calculate",
+      "target": "db_table:eis_drt_curve",
+      "relation": "writes_to",
+      "metadata": {}
+    },
+    {
+      "source": "etl_stage:stage3_calculate",
+      "target": "db_table:experiment_kpi",
+      "relation": "writes_to",
+      "metadata": {}
+    },
+    {
+      "source": "etl_stage:stage4_summarize",
+      "target": "db_table:validation_result",
+      "relation": "writes_to",
+      "metadata": {}
+    },
+    {
+      "source": "etl_stage:stage5_session_finalize",
+      "target": "db_table:session",
+      "relation": "writes_to",
+      "metadata": {}
+    }
+  ],
+  "stats": {
+    "node_count": 98,
+    "edge_count": 136,
+    "node_types": {
+      "page": 11,
+      "widget": 31,
+      "endpoint": 21,
+      "api_field": 30,
+      "etl_stage": 5
+    }
+  }
+}

@@ -1,0 +1,24 @@
+# Paths or GitHub coordinates for each source repo.
+# type: "github" fetches via raw.githubusercontent.com (no auth, public repos only)
+# type: "local"  reads from local filesystem (set base_path accordingly)
+
+battery_etl:
+  type: github
+  repo: AccelerationConsortium/battery-etl
+  branch: main
+  schema_sql: db/schema.sql
+  views_sql: db/views.sql
+  stages_dir: app/src/battery_pipeline/stages
+
+battery_dashboard:
+  type: github
+  repo: AccelerationConsortium/battery-dashboard
+  branch: main
+  routers_dir: app/backend/routers
+  frontend_pages_dir: app/frontend/src/pages
+
+battery_api:
+  type: github
+  repo: AccelerationConsortium/battery-api
+  branch: main
+  server_file: app/api/server.py
